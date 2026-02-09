@@ -1,103 +1,32 @@
-# AIG 230 – Lab 04  
-## Word Embeddings: Learning Meaning from Context
+```markdown
+# Lab 04: Word Embeddings and Word2Vec
 
-### Overview
+This lab focuses on the implementation and analysis of word embeddings by implementing data preprocessing, training a Word2Vec model, and adding a PCA visualization.
 
-This lab introduces **learned text representations**, commonly known as **word embeddings**.  
-Unlike previous labs that relied on counting words or fixed n-gram contexts, this lab focuses on representations that are **learned from data**, **dense**, and **semantic**.
+## Lab Objectives
+*   **Data Preprocessing**: Clean and tokenize raw text to build a vocabulary and generate training pairs (e.g., Skip-gram context windows).
+*   **Model Training**: Implement the Word2Vec architecture to learn dense, low-dimensional vector representations of words.
+*   **Dimensionality Reduction**: Use PCA (Principal Component Analysis) to project high-dimensional embeddings into a 2D space for semantic analysis.
 
-You will explore how models can learn meaning from word co-occurrence patterns and how these representations are used in practical NLP workflows.
+## Implementation Steps
 
----
+### 1. Data Preprocessing
+*   **Tokenization**: Clean the input corpus by removing punctuation and converting text to lowercase.
+*   **Vocabulary Building**: Map unique words to integer IDs and filter out infrequent tokens to reduce noise.
+*   **Sliding Window**: Generate training samples by identifying context words within a fixed radius of a target word.
 
-### Learning Objectives
+### 2. Training the Model
+*   **Embedding Layers**: Initialize weight matrices for both input and output word representations.
+*   **Optimization**: Use a loss function (like Negative Sampling) to maximize the dot product of co-occurring words while minimizing it for random noise words.
+*   **Backpropagation**: Update word vectors using gradient descent to capture semantic relationships.
 
-By completing this lab, you will be able to:
+### 3. PCA Visualization
+*   **Extraction**: Retrieve the learned weights from the embedding layer.
+*   **Projection**: Apply PCA to reduce the vectors to two dimensions.
+*   **Analysis**: Plot the results to verify that semantically similar words (e.g., "man" and "woman" or "run" and "jump") cluster together spatially.
 
-- Explain **distributional semantics** and why meaning can be learned from context
-- Train word embeddings using **Word2Vec** and **FastText**
-- Interpret **semantic similarity** using cosine distance
-- Perform **vector algebra (analogies)** and explain why it works
-- Visualize embedding spaces and reason about their structure
-- Compare embeddings to n-gram and count-based representations
-- Describe realistic **industry use cases** for word embeddings
-
----
-
-### Topics Covered
-
-This lab directly builds on the lecture material for Week 4 and covers:
-
-- Learned representations vs engineered features  
-- Distributional semantics (“a word is known by the company it keeps”)  
-- Word2Vec (Skip-gram architecture, high-level intuition)  
-- Semantic similarity and nearest neighbors  
-- Vector arithmetic and analogies  
-- Visualization of embedding spaces (PCA)  
-- FastText and subword information  
-- Conceptual comparison with GloVe  
-- Practical limitations and evaluation considerations  
-
----
-
-### Tools and Libraries
-
-You will work with:
-
-- **Gensim** for training Word2Vec and FastText models  
-- **scikit-learn** for dataset loading and dimensionality reduction  
-- **NLTK** for basic tokenization and preprocessing  
-- **matplotlib** for visualization  
-
----
-
-### Dataset
-
-The lab uses the **20 Newsgroups** dataset, a real-world text corpus containing posts from multiple topics such as technology, politics, science, and religion.
-
-This dataset is commonly used in NLP research and is representative of industry text sources such as forums, support tickets, and knowledge bases.
-
----
-
-### Files in This Lab
-
-- `AIG230_Week4_Lab_Word_Embeddings.ipynb`  
-  The main lab notebook.  
-  Includes:
-  - Concept explanations
-  - Fully commented code
-  - Visualization
-  - Multiple checkpoints for reflection and understanding
-
----
-
-### Instructions
-
-1. Use this template repository.
-2. Create a repository named `aig230-lab04-yourname`.
-3. Complete the notebook:
-   - Run all code cells
-   - Answer **all checkpoint questions** in markdown cells
-4. Commit and push your completed notebook to your repository.
-5. Submit the repository link on Blackboard.
-
----
-
-### Expectations
-
-- Your notebook should run from top to bottom without errors.
-- Code should not be deleted or heavily rewritten unless instructed.
-- Written answers should be clear, concise, and in your own words.
-- Focus on **understanding and interpretation**, not just producing output.
-
----
-
-### Key Takeaway
-
-This lab marks a conceptual shift in the course:
-
-> We move from **counting words** to **learning meaning**.
-
-Word embeddings are a foundational idea that enables modern neural NLP models and prepares you for upcoming topics such as text classification, transfer learning, and contextual embeddings.
-
----
+## Checkpoint Guidance
+*   **Cosine Similarity**: When asked to evaluate the model, use cosine similarity to find the "nearest neighbors" of specific keywords.
+*   **Vector Analogies**: Test the model's reasoning capabilities by performing vector arithmetic (e.g., $vec(\text{"king"}) - vec(\text{"man"}) + vec(\text{"woman"}) \approx vec(\text{"queen"})$).
+*   **Hyperparameter Impact**: Observe how changes to the window size or embedding dimension alter the quality of the clusters in your PCA plot.
+```
