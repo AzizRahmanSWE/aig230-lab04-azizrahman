@@ -1,4 +1,3 @@
-```markdown
 # Lab 04: Word Embeddings and Word2Vec
 
 This lab focuses on the implementation and analysis of word embeddings by implementing data preprocessing, training a Word2Vec model, and adding a PCA visualization.
