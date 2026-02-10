@@ -28,4 +28,3 @@ This lab focuses on the implementation and analysis of word embeddings by implem
 *   **Cosine Similarity**: When asked to evaluate the model, use cosine similarity to find the "nearest neighbors" of specific keywords.
 *   **Vector Analogies**: Test the model's reasoning capabilities by performing vector arithmetic (e.g., $vec(\text{"king"}) - vec(\text{"man"}) + vec(\text{"woman"}) \approx vec(\text{"queen"})$).
 *   **Hyperparameter Impact**: Observe how changes to the window size or embedding dimension alter the quality of the clusters in your PCA plot.
-```
